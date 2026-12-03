@@ -290,6 +290,15 @@ the pane asks it instead and gets the real list. It listens on `127.0.0.1:47538`
 only, answers only the add-in's own page, and tells it which fonts are
 installed — nothing else, and nothing leaves the machine.
 
+**If the add-in is all you want it for, install the menu-bar app instead.**
+The installers on the
+[Releases page](https://github.com/stoatworks-labs/pptx-font-manager/releases/latest)
+are a small tray app ([`launcher/`](launcher/README.md)) that serves this page
+on your own machine for a venue with no internet, and it answers the add-in in
+exactly the same way for as long as it is running: you do not have to press
+Start. The full desktop app described above is not packaged yet; build it with
+the commands below.
+
 ```bash
 npm run desktop:dev      # run it
 npm run desktop:build    # .app / .dmg / NSIS .exe / .deb / .AppImage

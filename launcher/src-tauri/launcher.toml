@@ -19,6 +19,13 @@ mode = "static"
 dir = "{resource}/site"
 not_found = "none"
 
+# Tell the PowerPoint Font Manager add-in which fonts this computer has. Its task pane
+# cannot see for itself: on a Mac it only resolves the fonts macOS shipped
+# with. Loopback only, for these pages only, for as long as the app runs.
+[font_helper]
+port = 47538
+origins = ["https://pptx-font-manager-addin.stoatworks-labs.com","https://localhost:3000"]
+
 [app.theme]
 bg = "#0f1115"
 panel = "#161a21"

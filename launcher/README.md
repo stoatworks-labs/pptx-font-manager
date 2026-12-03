@@ -20,6 +20,16 @@ cache headers as the hosted one.
 The default port is **8538**, the same one the container image and the
 Unraid template use.
 
+## It also answers the PowerPoint add-in
+
+While this app is running — started or not — it tells the PowerPoint Font Manager
+add-in which fonts are installed on this computer. The add-in's task pane
+cannot find out by itself: on a Mac it only sees the fonts macOS came with, so
+anything you installed reads as missing. The app listens on
+`127.0.0.1:47538`, which nothing off this machine can reach, and
+answers only `https://pptx-font-manager-addin.stoatworks-labs.com` and `https://localhost:3000`. It reports font names and where their files are;
+it never sends a font, and nothing leaves the computer.
+
 ## Building from source
 
 ```bash
@@ -39,5 +49,5 @@ Everything in this directory comes from
 generated from — so the served directory, the not-found policy and the port
 cannot differ between the container and this app. The shell (`src/`,
 `src-tauri/src/`, `src-tauri/crates/`) is a copy of av-launcher at
-`804555c`. Change either there and regenerate; edits made here are
+`f307c9c`. Change either there and regenerate; edits made here are
 overwritten.

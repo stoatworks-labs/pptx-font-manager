@@ -475,10 +475,27 @@ when `Origin` is the hosted add-in or its dev server (`ALLOWED_ORIGINS`) and
 pointed at 127.0.0.1. Everything else is a bare 403. A new origin for the
 add-in means a change here *and* a desktop release.
 
+**Two apps answer, and the tray app is the one that ships.** The same
+listener is in the tray launcher (`launcher/src-tauri/src/font_helper.rs`,
+with `fonts.rs` beside it), because that is the app with a release pipeline:
+`release-desktop.yml` builds `launcher/`, not `src-tauri/`. It is av-launcher's
+`[font_helper]` (its AGENTS §5c), switched on for this repo by
+`launcher.fontHelper` in stoatworks-unraid's `fleet.json`, where the port and
+origins now also live. Those copies are generated — **this file's `helper.rs`
+and `fonts.rs` are the reference; change the protocol here first, then
+av-launcher, then regenerate.** Both bind the same port, so whichever starts
+first answers and the other logs it and carries on. The tray app listens from
+launch, whether or not its site is started.
+
 **Verified:** the real listener (`cargo run --example helper_probe`) against
 the real `helper.ts` in a standalone WKWebView with the add-in's origin as base
 URL — Aptos and Segoe UI come back installed, and a page on another origin gets
-`null`. **Not verified:** inside PowerPoint's own pane, and anything on
+`null`. In PowerPoint for Mac's own pane (2026-12-03, macOS 26.4.1) against the
+same listener: in a deck using five fonts, Aptos and Aptos Display went from
+missing to installed beside Times New Roman, with Segoe UI Black and Calibri
+still missing — correctly, both exist only in Office's private font folders. The tray app's
+build of it was checked over HTTP (200 for the add-in's origin, 403 for
+another, site not started), not through the pane. **Not verified:** anything on
 Windows. WebView2 is Chromium, which allows mixed content to loopback but may
 ask the user before a public page reaches a local address; the `OPTIONS` branch
 is there for its preflight and has never been exercised.

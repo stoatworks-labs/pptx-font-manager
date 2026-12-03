@@ -27,11 +27,29 @@ pub struct LauncherConfig {
     /// child. When present, `[app].command` and `[inject]` are not used.
     #[serde(default)]
     pub serve: Option<ServeSpec>,
+    /// Answer an allow-listed web page's "which fonts are installed?" on
+    /// loopback. Absent in every launcher but the one that asks for it, and
+    /// ignored (with a log line) by a build without the `font-helper` feature.
+    #[serde(default)]
+    pub font_helper: Option<FontHelperSpec>,
     /// Optional extra inputs the panel collects (e.g. a device IP, a model
     /// selector). Each becomes a `{key}` placeholder usable anywhere `{host}`
     /// is — args, env values, config-file values. `[[field]]` in TOML.
     #[serde(default)]
     pub field: Vec<FieldSpec>,
+}
+
+/// `[font_helper]` — see font_helper.rs. Both keys are required: the port is
+/// one the asking page has compiled in, and there is no safe default for who
+/// may read this computer's font list.
+#[derive(Debug, Clone, Deserialize)]
+#[cfg_attr(not(feature = "font-helper"), allow(dead_code))]
+pub struct FontHelperSpec {
+    /// Loopback port. Fixed per page — the page cannot be told it.
+    pub port: u16,
+    /// Exact `Origin` values allowed to read the reply, e.g.
+    /// `https://tool.example.com`. No wildcards.
+    pub origins: Vec<String>,
 }
 
 /// `[serve]` — a static site served in-process. The fleet's browser tools are
@@ -527,6 +545,25 @@ mod tests {
 
     fn parse(toml: &str) -> LauncherConfig {
         toml::from_str(toml).expect("valid launcher config")
+    }
+
+    /// `[font_helper]` is absent unless asked for, and asking means saying
+    /// both the port and who may read the reply.
+    #[test]
+    fn font_helper_is_opt_in_and_explicit() {
+        let base = "[app]\nname = \"X\"\n[serve]\nmode = \"static\"\ndir = \"/tmp\"\n";
+        assert!(parse(base).font_helper.is_none());
+
+        let with = format!(
+            "{base}[font_helper]\nport = 47538\norigins = [\"https://tool.example.com\"]\n"
+        );
+        let spec = parse(&with).font_helper.expect("a [font_helper] block");
+        assert_eq!(spec.port, 47538);
+        assert_eq!(spec.origins, ["https://tool.example.com"]);
+
+        for partial in ["[font_helper]\nport = 47538\n", "[font_helper]\norigins = []\n"] {
+            assert!(toml::from_str::<LauncherConfig>(&format!("{base}{partial}")).is_err());
+        }
     }
 
     /// A `[serve]` config needs no command and no `[inject]`, and its paths
