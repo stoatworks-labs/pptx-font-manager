@@ -1,4 +1,5 @@
 mod fonts;
+mod helper;
 mod video;
 
 pub use fonts::FontFile;
@@ -160,6 +161,8 @@ pub fn run() {
         .manage(video::VideoState::default())
         .setup(|app| {
             video::clean_jobs(app.handle());
+            // The PowerPoint add-in asks this app what is installed; see helper.rs.
+            helper::start();
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -202,3 +205,6 @@ pub use fonts::install_fonts as probe_install;
 pub fn probe_install_dir() -> Result<String, String> {
     fonts::install_dir().map(|p| p.display().to_string())
 }
+
+// For examples/helper_probe.rs — the add-in helper on its own, without the app.
+pub use helper::{serve as probe_helper_serve, PORT as HELPER_PORT};

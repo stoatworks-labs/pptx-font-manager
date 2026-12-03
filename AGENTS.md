@@ -444,6 +444,45 @@ This is what makes the desktop build *more* accurate than the web one.
 `Helvetica Neue Medium` resolves to an exact installed **face**, so it reports
 "Installed" rather than the browser's best answer of "family only".
 
+### 8.5 The add-in helper: a font list served as a picture
+
+`src-tauri/src/helper.rs` listens on `127.0.0.1:47538` while the app runs, and
+`src/platform/helper.ts` is the page side. It exists for
+pptx-font-manager-addin, whose task pane on macOS is a WKWebView.
+
+**Why the add-in needs it.** A WKWebView resolves only the fonts macOS ships
+with. Measured on macOS 26.4.1 with the canvas probe from `fontcheck.ts`:
+Arial, Times New Roman, Gill Sans and Helvetica Neue answer; Aptos (16 faces in
+`/Library/Fonts`) and Segoe UI (`/Library/Fonts` and `~/Library/Fonts`) do not.
+`WKPreferences._shouldAllowUserInstalledFonts` reads `true` and setting it
+either way changes nothing. So in the pane every font the user or Office
+installed is "missing", and no page-side fix exists. The nine-font check quoted
+at the top of `fontcheck.ts` was run in Chrome, which does not do this.
+
+**Why the reply is a PNG.** The pane is https, the listener is http. From an
+https page WebKit refuses `fetch`, XHR and `WebSocket` to `http://127.0.0.1`
+and `http://localhost` alike — mixed content, no loopback exemption, and the
+request never leaves the page. An `<img>` request does arrive. So the JSON is
+written into the pixels of an 8-bit RGB PNG (4-byte length, payload, zero
+padding), served with `Access-Control-Allow-Origin`, loaded with
+`crossOrigin = 'anonymous'`, drawn to a canvas and read back with
+`getImageData`. Checked byte-exact for all 256 values and for a 45 KB reply.
+Alpha is unused on purpose: a canvas premultiplies it.
+
+**Who may ask.** The font list is a fingerprint, so the listener answers only
+when `Origin` is the hosted add-in or its dev server (`ALLOWED_ORIGINS`) and
+`Host` is the loopback address itself, which is what stops a public DNS name
+pointed at 127.0.0.1. Everything else is a bare 403. A new origin for the
+add-in means a change here *and* a desktop release.
+
+**Verified:** the real listener (`cargo run --example helper_probe`) against
+the real `helper.ts` in a standalone WKWebView with the add-in's origin as base
+URL — Aptos and Segoe UI come back installed, and a page on another origin gets
+`null`. **Not verified:** inside PowerPoint's own pane, and anything on
+Windows. WebView2 is Chromium, which allows mixed content to loopback but may
+ask the user before a public page reaches a local address; the `OPTIONS` branch
+is there for its preflight and has never been exercised.
+
 ## 9. State of play
 
 Verified working, end to end:

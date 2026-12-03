@@ -282,6 +282,14 @@ which no browser can do either. Anything it saves goes through the platform's
 own Save dialog, so a 2 GB deck lands where you put it rather than in
 Downloads.
 
+While it's open, it also answers the
+[PowerPoint add-in](https://github.com/stoatworks-labs/pptx-font-manager-addin).
+The add-in's pane on a Mac can only see the fonts macOS shipped with, so Aptos
+or anything else you installed reads as missing there. With this app running
+the pane asks it instead and gets the real list. It listens on `127.0.0.1:47538`
+only, answers only the add-in's own page, and tells it which fonts are
+installed — nothing else, and nothing leaves the machine.
+
 ```bash
 npm run desktop:dev      # run it
 npm run desktop:build    # .app / .dmg / NSIS .exe / .deb / .AppImage
