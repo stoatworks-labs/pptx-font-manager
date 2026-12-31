@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "PowerPoint Font Manager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.allansargeant.pptx-font-manager",
   "build": {
     "frontendDist": "../src"

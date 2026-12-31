@@ -1,6 +1,6 @@
 {
   "name": "pptx-font-manager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Scan a PowerPoint deck for the fonts it actually uses, check which are installed, fetch the ones available from Google Fonts, and build a sidecar bundle with self-installing scripts.",

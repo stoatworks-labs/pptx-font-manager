@@ -1,6 +1,6 @@
 [package]
 name = "pptx-font-manager"
-version = "0.1.0"
+version = "0.1.1"
 description = "Scan a PowerPoint deck for the fonts it uses, and install the ones that are missing."
 authors = ["Stoatworks Labs"]
 license = "MIT"
