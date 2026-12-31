@@ -25,6 +25,47 @@ Use it at [pptx-font-manager.stoatworks-labs.com](https://pptx-font-manager.stoa
 
 ---
 
+<!-- downloads:start -->
+
+## Download
+
+**[v0.1.1](https://github.com/stoatworks-labs/pptx-font-manager/releases/tag/v0.1.1)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+
+<details>
+<summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`pptx-font-manager-0.1.1-macos-universal.dmg`](https://github.com/stoatworks-labs/pptx-font-manager/releases/download/v0.1.1/pptx-font-manager-0.1.1-macos-universal.dmg) | 9.0 MB |
+| Universal (Apple Silicon + Intel) · .pkg installer | [`pptx-font-manager-0.1.1-macos-universal.pkg`](https://github.com/stoatworks-labs/pptx-font-manager/releases/download/v0.1.1/pptx-font-manager-0.1.1-macos-universal.pkg) | 9.1 MB |
+
+</details>
+
+<details>
+<summary><b>Windows</b> — x64</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| x64 · .exe installer | [`PowerPoint.Font.Manager_0.1.1_x64-setup.exe`](https://github.com/stoatworks-labs/pptx-font-manager/releases/download/v0.1.1/PowerPoint.Font.Manager_0.1.1_x64-setup.exe) | 3.3 MB |
+
+</details>
+
+<details>
+<summary><b>Linux</b> — x64</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| x64 · .deb package (Debian/Ubuntu) | [`PowerPoint.Font.Manager_0.1.1_amd64.deb`](https://github.com/stoatworks-labs/pptx-font-manager/releases/download/v0.1.1/PowerPoint.Font.Manager_0.1.1_amd64.deb) | 6.6 MB |
+| x64 · .rpm package (Fedora/RHEL) | [`PowerPoint.Font.Manager-0.1.1-1.x86_64.rpm`](https://github.com/stoatworks-labs/pptx-font-manager/releases/download/v0.1.1/PowerPoint.Font.Manager-0.1.1-1.x86_64.rpm) | 6.6 MB |
+
+</details>
+
+All builds, checksums and release notes: [github.com/stoatworks-labs/pptx-font-manager/releases](https://github.com/stoatworks-labs/pptx-font-manager/releases).
+
+The Windows builds are unsigned, so SmartScreen warns once.
+
+<!-- downloads:end -->
+
 ## Why not just search the file for font names
 
 Because you get a wrong answer that looks right. Every PowerPoint theme carries
